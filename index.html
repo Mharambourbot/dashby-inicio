@@ -32,6 +32,9 @@
     const url = new URL(APP);
     url.searchParams.set("embed", "true");
     if (k) url.searchParams.set("k", k);
+    // Pestañas privadas (En vivo): solo el enlace de Matías trae "yo".
+    const yo = new URLSearchParams(location.search).get("yo");
+    if (yo) url.searchParams.set("yo", yo);
     const marco = document.getElementById("app");
     marco.src = url.toString();
     // El iPhone a veces agranda el iframe al ancho de su contenido: se fija al ancho real de la pantalla.
